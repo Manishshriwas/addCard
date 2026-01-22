@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Read Users</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen p-6">
+    <div class="nav mb-10">
+        <a href="/" class="inline-block bg-blue-500 text-white px-6 py-2 rounded-lg
+         font-semibold hover:bg-blue-700 transition duration-300">
+            Back to Home
+        </a>
+    </div>
+
+    <h1 class="text-3xl font-bold text-center mb-6">Read Users</h1>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+    <% users.forEach(user => { %>
+        <div class="bg-white p-4 rounded shadow w-full aspect-square flex flex-col">
+
+            <!-- Image container -->
+            <div class="w-full aspect-square mb-3 overflow-hidden rounded">
+                <img 
+                    src="<%= user.image || 'https://via.placeholder.com/300' %>"
+                    class="w-full h-full object-cover"
+                >
+            </div>
+
+            <h2 class="text-lg font-semibold truncate">
+                <%= user.name %>
+            </h2>
+
+            <p class="text-gray-600 text-sm mb-4 truncate">
+                <%= user.email %>
+            </p>
+
+            <!-- Buttons always at bottom -->
+            <div class="mt-auto flex gap-3">
+                <a class="flex-1 text-center bg-yellow-500 text-white py-2 rounded hover:bg-yellow-600" href="/edit/<%= user._id %>">
+                    Edit
+                </a>
+                <a 
+                    href="/delete/<%= user._id %>"
+                    class="flex-1 text-center bg-red-500 text-white py-2 rounded hover:bg-red-600"
+                >
+                    Delete
+                </a>
+            </div>
+
+        </div>
+    <% }) %>
+
+</div>
+
+
+
+</body>
+
+</html>
